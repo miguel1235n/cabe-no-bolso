@@ -1,0 +1,29 @@
+id	cenario	entrada	esperado	obtido	status
+T01	Caso de referência (seção 4)	3 participantes, 4 despesas do passeio da turma	Ana 75,00; Bruno 60,00; Carla 75,00; total 210,00; Ana e Carla excedem 5,00; Bruno dentro	Ana 75,00; Bruno 60,00; Carla 75,00; total 210,00; Ana Excede em R$ 5,00; Bruno Dentro do orçamento; Carla Excede em R$ 5,00	PASSOU
+T01b	Caso de referência: valores por despesa	Transporte, Almoço, Atividade, Sobremesa por participante	Ana 30,00/20,00/15,00/10,00; Bruno 30,00/20,00/0,00/10,00; Carla 30,00/20,00/15,00/10,00	Ana 30,00/20,00/15,00/10,00; Bruno 30,00/20,00/0,00/10,00; Carla 30,00/20,00/15,00/10,00	PASSOU
+T02	Centavos no rateio	Despesa fixa de R$ 100,00 para os códigos 1, 2 e 3	33,34; 33,33; 33,33 (soma 100,00)	33,34; 33,33; 33,33 (soma 100,00)	PASSOU
+T02b	Centavos com seleção parcial	Despesa fixa de R$ 100,01 para os códigos 3 e 1 (informados fora de ordem)	Código 1 paga 50,01; código 3 paga 50,00	Código 1 paga 50,01; código 3 paga 50,00	PASSOU
+T03a	Despesa sem participantes	Despesa fixa R$ 50,00 sem ninguém selecionado	Recusar com mensagem e sem alterar os dados	Recusado: "A despesa precisa ter pelo menos um participante."; estado inalterado	PASSOU
+T03b	Valor negativo	Despesa com valor -10,00	Recusar com mensagem e sem alterar os dados	Recusado: "O valor da despesa deve ser maior que zero."; estado inalterado	PASSOU
+T03c	Valor zero	Despesa com valor 0,00	Recusar com mensagem e sem alterar os dados	Recusado: "O valor da despesa deve ser maior que zero."; estado inalterado	PASSOU
+T03d	Descrição vazia	Despesa com descrição em branco	Recusar com mensagem e sem alterar os dados	Recusado: "A descrição da despesa não pode ficar vazia."; estado inalterado	PASSOU
+T03e	Campo de valor vazio (tela)	Controlador recebe valor ""	Recusar com mensagem e sem alterar os dados	Recusado: "O campo "Valor" não pode ficar vazio."; estado inalterado	PASSOU
+T03f	Texto no lugar de número (tela)	Controlador recebe valor "abc"	Recusar com mensagem e sem alterar os dados	Recusado: "Valor inválido no campo "Valor": abc. Use o formato 70,00."; estado inalterado	PASSOU
+T03g	Código de participante duplicado	Cadastrar código 1 de novo	Recusar com mensagem e sem alterar os dados	Recusado: "Já existe um participante com o código 1."; estado inalterado	PASSOU
+T03h	Orçamento negativo	Cadastrar participante com orçamento -1,00	Recusar com mensagem e sem alterar os dados	Recusado: "O orçamento não pode ser negativo."; estado inalterado	PASSOU
+T03i	Participante repetido na despesa	Despesa com códigos 1, 1 e 2	Recusar com mensagem e sem alterar os dados	Recusado: "Um participante não pode aparecer duas vezes na mesma despesa."; estado inalterado	PASSOU
+T03j	Orçamento zero é aceito	Cadastrar participante com orçamento 0,00	Aceitar (orçamento maior ou igual a zero)	Aceito, orçamento 0,00	PASSOU
+T04	Alteração de orçamento	Caso principal; orçamento da Ana passa de 70,00 para 80,00	Custo da Ana continua 75,00 e passa a estar dentro do limite	Ana 75,00; Dentro do orçamento	PASSOU
+T05	Exclusão de despesa	Caso principal original; excluir a atividade recreativa	R$ 60,00 por pessoa e R$ 180,00 no total	Ana 60,00; Bruno 60,00; Carla 60,00; total 180,00	PASSOU
+T05b	Exclusão de participante com despesa	Excluir a Ana, que participa de despesas	Recusar enquanto houver despesas vinculadas	Recusado: "Não é possível excluir Ana, que participa da despesa "Transporte"."; estado inalterado	PASSOU
+T05c	Exclusão de participante sem vínculo	Excluir participante recém-cadastrado, sem despesas	Aceitar a exclusão	Participantes restantes: 3	PASSOU
+T06	Salvar e reiniciar	Salvar o caso principal, abrir de novo (duas vezes) em um controlador novo	Mesmos dados, vínculos e resultados; 3 participantes e 4 despesas, sem duplicar	3 participantes, 4 despesas, total 210,00; resumo idêntico ao salvo	PASSOU
+T07a	Arquivo ausente	Abrir arquivo que não existe, com planejamento em uso	Mensagem de erro; planejamento em uso preservado	Erro: "Arquivo não encontrado: /tmp/cnb-testes9672768040325113395/nao-existe.cnb"; em uso preservado	PASSOU
+T07b	Arquivo inválido	Abrir arquivo com texto qualquer, com planejamento em uso	Mensagem de erro; planejamento em uso preservado	Erro: "O arquivo lixo.cnb é inválido ou está corrompido."; em uso preservado	PASSOU
+T07c	Arquivo vazio	Abrir arquivo de 0 bytes	Mensagem de erro; planejamento em uso preservado	Erro: "O arquivo vazio.cnb é inválido ou está corrompido."; em uso preservado	PASSOU
+T07d	Iniciar planejamento vazio	Escolher novo planejamento	Planejamento sem participantes nem despesas, custo total 0,00	0 participantes, 0 despesas, total 0,00	PASSOU
+T08	Simulador: caso de referência	Transporte e almoço essenciais; atividade opcional prioridade 3; sobremesa opcional prioridade 1	Retirar a sobremesa e manter a atividade: Ana 65,00; Bruno 50,00; Carla 65,00; total 180,00	Retirada: Sobremesa; Ana 65,00; Bruno 50,00; Carla 65,00; total 180,00; original preservado	PASSOU
+T09	Simulador: caso sem solução	Mesmo caso, com orçamento da Ana em R$ 40,00	Sem solução: essenciais da Ana custam 50,00 (excesso de 10,00)	Sem solução; excesso da Ana 10,00; original preservado	PASSOU
+T10	Simulador: escolha ótima (não gulosa)	Uma pessoa com orçamento 100,00; opcionais X 60,00 prioridade 5, Y 50,00 prioridade 3, Z 50,00 prioridade 3	Manter Y e Z (prioridade 6) e retirar X; a escolha gulosa por prioridade daria apenas 5	Prioridade total 6; retirada: X	PASSOU
+T11	Simulador: mais de dez opcionais	Planejamento com 11 despesas opcionais	Recusar com mensagem (limite de 10 opcionais)	Recusado: "O simulador aceita no máximo 10 despesas opcionais; o planejamento tem 11."	PASSOU
+T12	Cenário próprio (dia de praia)	4 participantes, 5 despesas fictícias; simulador em seguida	Davi 187,51; Elisa 187,50; Felipe 187,50; Gabi 127,50; simulador retira a quadra e mantém o buggy	Davi 187,51; Elisa 187,50; Felipe 187,50; Gabi 127,50; simulador retira Quadra de vôlei	PASSOU
